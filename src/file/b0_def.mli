@@ -149,11 +149,13 @@ module type S = sig
   (** [list ()] is the list of defined values. *)
 
   val find : string -> t option
-  (** [find name] is the value named [name] (if any). *)
+  (** [find name] is the value named [name] (if any).
+      Scopes prepended with '.' are permitted. *)
 
   val get : string -> t
   (** [get name] looks up the value named [name] and errors the b0 file
-      if there no such [name]. *)
+      if there no such [name] in the current scope. No '.' is permitted
+      in the name. *)
 
   val get_or_suggest : string -> (t, t list) result
   (** [get_or_suggest name] is the value named [name] or a (possibly empty)
